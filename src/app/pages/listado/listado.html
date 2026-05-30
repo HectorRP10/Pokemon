@@ -1,0 +1,56 @@
+<h1 class="text-3xl font-bold text-white mb-6">Listado Pokémon</h1>
+
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-8">
+
+    @for (pokemon of pokemons(); track pokemon.name) {
+
+        <div
+            (click)="goDetalle(pokemon.name)"
+            class="flex flex-col items-center gap-2 p-4 rounded-2xl
+                bg-white/5 border border-white/10
+                hover:bg-white/10 hover:scale-105
+                transition-all duration-200 cursor-pointer">
+
+            <span class="self-end text-[11px] text-slate-500 font-medium">
+                #{{ getPokemonId(pokemon.url) }}
+            </span>
+
+            <img
+                [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + getPokemonId(pokemon.url) + '.png'"
+                [alt]="pokemon.name"
+                class="w-20 h-20 object-contain"
+                style="image-rendering: pixelated;"
+            />
+
+            <p class="text-sm font-semibold text-slate-200 capitalize text-center">
+                {{ pokemon.name }}
+            </p>
+
+        </div>
+
+    }
+
+</div>
+
+<!-- Paginación -->
+<div class="flex items-center justify-center gap-4">
+
+    <button
+        (click)="prevPage()"
+        [disabled]="offset() === 0"
+        class="px-6 py-2 rounded-xl font-semibold text-sm
+           bg-white/10 text-white border border-white/20
+           hover:bg-white/20 transition-all duration-200
+           disabled:opacity-30 disabled:cursor-not-allowed">
+        ← Anterior
+    </button>
+
+    <button
+        (click)="nextPage()"
+        class="px-6 py-2 rounded-xl font-semibold text-sm
+           bg-white/10 text-white border border-white/20
+           hover:bg-white/20 transition-all duration-200">
+        Siguiente →
+    </button>
+
+</div>

@@ -1,0 +1,19 @@
+<h1 class="text-3xl font-bold text-white mb-4">Pokédex Dashboard</h1>
+
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-4 auto-rows-fr" style="height: calc(100vh - 10rem);">
+
+    @for (pokemon of pokemons(); track pokemon.name) {
+
+        <div (click)="goDetalle(pokemon.name)"
+            class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl cursor-pointer bg-white/5 hover:bg-white/10 hover:scale-105 transition-all duration-200 border border-white/10">
+            <img
+                [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + getPokemonId(pokemon.url) + '.png'"
+                [alt]="pokemon.name" class="w-20 h-20 object-contain" style="image-rendering: pixelated;" />
+
+            <p class="text-sm font-semibold text-slate-200 capitalize text-center">
+                {{ pokemon.name }}
+            </p>
+        </div>
+    }
+
+</div>
